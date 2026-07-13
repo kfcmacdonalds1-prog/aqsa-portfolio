@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqsa Nadeem | Interior Design & Visual Arts Portfolio</title>
+    <style>
+        /* CSS Reset & Global Styles */
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #555555;
+            --accent-color: #d4af37; /* Subtle gold accent */
+            --bg-color: #fafafa;
+            --card-bg: #ffffff;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 100px 20px 70px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+            border-bottom: 1px solid #eaeaea;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        header p.uni {
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* Contact Info Styling */
+        .contact-info {
+            display: inline-flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+        }
+
+        .contact-info a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Section Headings */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 60px 0 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 15px auto 0;
+        }
+
+        /* Portfolio Gallery - Masonry Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .gallery {
+            column-count: 3;
+            column-gap: 30px;
+        }
+
+        /* Gallery Item & Hover Animations */
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            cursor: pointer;
+            animation: fadeUp 0.8s ease-out both;
+        }
+
+        /* Staggered animation delays for a cascading load effect */
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(n+6) { animation-delay: 0.6s; }
+
+        .gallery-item:hover {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .image-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Image Styling including Broken Image State */
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            min-height: 250px; /* Fallback height for broken images */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eeeeee; /* Fallback color for broken images */
+            color: #999999;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: transform var(--transition-speed) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+        
+        /* Pseudo-element to format alt text elegantly when broken */
+        .gallery-item img::after {
+            content: attr(alt);
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .item-caption {
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .item-caption h3 {
+            font-size: 1.05rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .item-caption p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .gallery { column-count: 2; column-gap: 20px; }
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            .gallery { column-count: 1; }
+            .contact-info { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Aqsa Nadeem</h1>
+        <h2>Interior Design & Visual Arts</h2>
+        <p class="uni">GIFT University</p>
+        
+        <div class="contact-info">
+            <a href="mailto:aqsan7291@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                aqsan7291@gmail.com
+            </a>
+            <a href="tel:+923167139132">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                +92 316 7139132
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Interior Design Section -->
+        <h2 class="section-title">Interior Design</h2>
+        <main class="gallery">
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.17 PM (1).jpeg" alt="Interior Elevation Sketch">
+                </div>
+                <div class="item-caption">
+                    <h3>Living Space Elevation</h3>
+                    <p>Marker & Ink Render</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.17 PM.jpeg" alt="Residential Floor Plan">
+                </div>
+                <div class="item-caption">
+                    <h3>Residential Floor Plan</h3>
+                    <p>Space Planning & Layout</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.18 PM (1).jpeg" alt="Modern Bedroom Concept">
+                </div>
+                <div class="item-caption">
+                    <h3>Modern Bedroom Concept</h3>
+                    <p>Wood Paneling Details</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.18 PM.jpeg" alt="Classic Bedroom Render">
+                </div>
+                <div class="item-caption">
+                    <h3>Classic Bedroom Render</h3>
+                    <p>Hand-drawn Interior Perspective</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.19 PM (1).jpeg" alt="Contemporary Suite Design">
+                </div>
+                <div class="item-caption">
+                    <h3>Contemporary Suite Design</h3>
+                    <p>Bedroom & Vanity Layout</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.19 PM.jpeg" alt="Nature-Inspired Bedroom">
+                </div>
+                <div class="item-caption">
+                    <h3>Nature-Inspired Bedroom</h3>
+                    <p>Color & Texture Visualization</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.20 PM (1).jpeg" alt="Minimalist Kitchen Layout">
+                </div>
+                <div class="item-caption">
+                    <h3>Minimalist Kitchen Layout</h3>
+                    <p>Perspective Drawing</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.44.20 PM.jpeg" alt="Open Concept Kitchen & Dining">
+                </div>
+                <div class="item-caption">
+                    <h3>Open Concept Kitchen & Dining</h3>
+                    <p>Interior Space Rendering</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Visual Arts Section -->
+        <h2 class="section-title">Visual Arts</h2>
+        <main class="gallery">
+            
+            <!-- NEW IMAGES ADDED HERE -->
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.20 PM (1).jpeg" alt="Child Portrait on Heart Canvas">
+                </div>
+                <div class="item-caption">
+                    <h3>Heart Canvas Portrait</h3>
+                    <p>Acrylic Painting</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.20 PM (2).jpeg" alt="Textured Abstract Painting">
+                </div>
+                <div class="item-caption">
+                    <h3>Textured Abstract</h3>
+                    <p>Mixed Media & Paste</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.20 PM (2).jpeg" alt="Spiral Diptych Canvas">
+                </div>
+                <div class="item-caption">
+                    <h3>Spiral Diptych</h3>
+                    <p>Gold Leaf on Canvas</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.21 PM (1).jpeg" alt="Framed Couple Portrait with Calligraphy">
+                </div>
+                <div class="item-caption">
+                    <h3>Framed Portrait & Calligraphy</h3>
+                    <p>Custom Wedding Art</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.21 PM.jpeg" alt="Abstract Golden Trees Painting">
+                </div>
+                <div class="item-caption">
+                    <h3>Golden Autumn Trees</h3>
+                    <p>Acrylic Landscape</p>
+                </div>
+            </div>
+            <!-- END OF NEW IMAGES -->
+
+            <!-- PREVIOUS IMAGES -->
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.38.59 PM (1).jpeg" alt="Flamingo String Art">
+                </div>
+                <div class="item-caption">
+                    <h3>Flamingo String Art</h3>
+                    <p>Mixed Media & Thread</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.38.59 PM.jpeg" alt="Arabic Calligraphy Canvas">
+                </div>
+                <div class="item-caption">
+                    <h3>Arabic Calligraphy Canvas</h3>
+                    <p>Patterned Background Layout</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.00 PM (1).jpeg" alt="Couple Portrait & Calligraphy">
+                </div>
+                <div class="item-caption">
+                    <h3>Couple Portrait & Calligraphy</h3>
+                    <p>Custom Wedding Canvas</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.13 PM (1).jpeg" alt="Textured Calligraphy Art">
+                </div>
+                <div class="item-caption">
+                    <h3>Textured Calligraphy Art</h3>
+                    <p>Silver & Black Contrast</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.13 PM.jpeg" alt="Wedding Portrait Illustration">
+                </div>
+                <div class="item-caption">
+                    <h3>Wedding Portrait Illustration</h3>
+                    <p>Oval Canvas Art</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.14 PM (1).jpeg" alt="Gold & Black Calligraphy">
+                </div>
+                <div class="item-caption">
+                    <h3>Gold & Black Calligraphy</h3>
+                    <p>Circular Textured Canvas</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.14 PM (2).jpeg" alt="Traditional Truck Art Sign">
+                </div>
+                <div class="item-caption">
+                    <h3>Traditional Truck Art Sign</h3>
+                    <p>Vibrant Cultural Painting</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.18 PM.jpeg" alt="Family Portrait Art">
+                </div>
+                <div class="item-caption">
+                    <h3>Family Portrait Art</h3>
+                    <p>Custom Illustration on Fabric</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.19 PM (1).jpeg" alt="Hand-Painted Children's Wear">
+                </div>
+                <div class="item-caption">
+                    <h3>Hand-Painted Children's Wear</h3>
+                    <p>Fabric Painting</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.19 PM.jpeg" alt="Custom Couple Illustration">
+                </div>
+                <div class="item-caption">
+                    <h3>Custom Couple Illustration</h3>
+                    <p>Mint Green Canvas Portrait</p>
+                </div>
+            </div>
+            
+            <!-- INTENTIONALLY BROKEN IMAGES (TO SHOW "NOT LOAD" STATE) -->
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 7.32.14 PM.jpeg" alt="Image Failed to Load: Resin Tray Art">
+                </div>
+                <div class="item-caption">
+                    <h3>Resin Tray Art</h3>
+                    <p>Epoxy & Floral Embeds</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="image-wrapper">
+                    <img src="WhatsApp Image 2026-07-13 at 6.39.13 PM (1).jpeg" alt="Image Failed to Load: Charcoal Sketch">
+                </div>
+                <div class="item-caption">
+                    <h3>Charcoal Sketch</h3>
+                    <p>Portrait Study</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Aqsa Nadeem | Interior Design & Visual Arts</p>
+    </footer>
+
+</body>
+</html>
